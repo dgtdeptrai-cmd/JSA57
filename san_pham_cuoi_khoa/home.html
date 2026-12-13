@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnimeList | Top Rated & Trending</title>
+
+<link rel="stylesheet" href="./styles/home.css" />
+</head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <div class="left">
+          <a class="brand" href="index.html"
+            ><span class="mark">▶</span>AnimeList</a
+          >
+          <nav class="nav">
+            <a class="active" href="home.html">Anime</a>
+            ><a href="ranking-1.html">AnimeList</a>
+          </nav>
+        </div>
+        <div class="right">
+          <label class="search"
+            ><span>⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Tìm kiếm anime..." /></label
+          ><div class="user"><span>Đã đăng nhập</span><img src="https://ui-avatars.com/api/?name=User&background=00aeef&color=fff" alt="Ảnh đại diện người dùng" class="avatar"></div>
+        </div>
+        <button class="menu" id="menu" aria-label="Mở menu">☰</button>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="home.html">Anime</a><a href="ranking-1.html">AnimeList</a>
+    </nav>
+    <main class="wrap main">
+      <header class="heading">
+        <div>
+          <h1>Anime List</h1>
+          <p>Khám phá thế giới Anime.</p>
+        </div>
+        <div class="tools">
+          <button class="tool" id="filterBtn">☷ Bộ lọc</button
+          ><button class="tool" id="sortBtn">↕ Sắp xếp điểm</button>
+          <div class="filter-box" id="filterBox">
+            <p>Chọn thể loại</p>
+            <label><input type="checkbox" value="Action" /> Action</label
+            ><label><input type="checkbox" value="Drama" /> Drama</label
+            ><label><input type="checkbox" value="Fantasy" /> Fantasy</label
+            ><label><input type="checkbox" value="Sci-Fi" /> Sci-Fi</label
+            ><label><input type="checkbox" value="Romance" /> Romance</label>
+          </div>
+        </div>
+      </header>
+      <section class="grid" id="gallery" aria-live="polite"></section>
+      <nav class="pagination" id="pagination" aria-label="Phân trang"></nav>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><span class="mark">▶</span>AnimeList</a
+        >
+        <nav>
+          <a href="#gallery">Kho lưu trữ</a><a href="#">Điều khoản dịch vụ</a
+          ><a href="#">Chính sách bảo mật</a
+          ><a href="index.html#community">Liên hệ</a
+          ><a href="index.html#community">Hỗ trợ</a>
+        </nav>
+        <p>© 2024 AnimeList Digital Archive. All rights preserved.</p>
+      </div>
+    </footer>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <div class="modal-poster" id="modalPoster"></div>
+        <div class="modal-text">
+          <button class="close" id="close" aria-label="Đóng">×</button>
+          <h2 id="modalTitle"></h2>
+          <strong id="modalScore"></strong>
+          <p id="modalGenre"></p>
+          <p id="modalDescription"></p>
+          <a class="button primary" href="register.html">Thêm vào danh sách</a>
+        </div>
+      </div>
+    </div>
+    
+    
+
+<script src="./scripts/home.js" defer></script>
+</body>
+</html>

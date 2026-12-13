@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AnimeList - Lưu giữ những khoảnh khắc Animation tuyệt vời nhất"
+    />
+    <title>AnimeList | Thế giới Animation</title>
+
+<link rel="stylesheet" href="./styles/index.css" />
+</head>
+
+  <body>
+    <header class="header">
+      <div class="bar wrap">
+        <a class="brand" href="#home"
+          ><span class="brand-icon">▶</span>AnimeList</a
+        >
+        <nav class="nav">
+          <a href="#home">Trang chủ</a><a href="#featured">Khám phá</a
+          ><a href="#community">Cộng đồng</a>
+        </nav>
+        <div class="actions">
+          <a class="button outline" href="login.html">Đăng nhập</a
+          ><a class="button primary" href="register.html">Đăng ký</a>
+        </div>
+        <button class="menu" id="menu" aria-label="Mở menu">☰</button>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home">Trang chủ</a><a href="#featured">Khám phá</a
+      ><a href="#community">Cộng đồng</a><a href="login.html">Đăng nhập</a
+      ><a href="register.html">Đăng ký</a>
+    </nav>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <h1 class="landing-title"
+          >
+            Lưu Giữ Những Khoảnh Khắc <span class="blue">Animation</span> Tuyệt
+            Vời Nhất
+          </h1>
+          <p>
+            Khám phá, theo dõi và chia sẻ hành trình anime của bạn trong một bảo
+            tàng kỹ thuật số thanh lịch. Xây dựng bộ sưu tập cá nhân và kết nối
+            với cộng đồng đam mê nghệ thuật hoạt hình.
+          </p>
+          <div class="hero-buttons">
+            <a class="button primary" href="#featured">Khám phá ngay&nbsp; →</a
+            ><a class="button" href="#community">Tìm hiểu thêm</a>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="featured">
+        <div class="section-heading">
+          <div>
+            <h2>Tác Phẩm Nổi Bật</h2>
+            <p>Những viên ngọc sáng trong thế giới anime tuần này.</p>
+          </div>
+          <button class="more" id="allAnime">Xem tất cả →</button>
+        </div>
+        <div class="grid">
+          <article
+            class="card big"
+            data-title="Frieren: Beyond Journey's End"
+            data-description="Hành trình tìm kiếm ý nghĩa của thời gian và những mối liên kết con người của pháp sư Frieren sau khi đánh bại Ma Vương."
+          >
+            <div class="card-content">
+              <span class="tag">Fantasy · Masterpiece</span>
+              <h3>Frieren: Beyond Journey's End</h3>
+              <p>
+                Hành trình tìm kiếm ý nghĩa của thời gian và những mối liên kết
+                con người của pháp sư Frieren sau khi đánh bại Ma Vương.
+              </p>
+            </div>
+          </article>
+          <article
+            class="card oshi"
+            data-title="Oshi no Ko"
+            data-description="Một câu chuyện đầy kịch tính về ánh đèn sân khấu và những bí mật của ngành giải trí."
+          >
+            <div class="card-content">
+              <span class="tag">Drama</span>
+              <h3>Oshi no Ko</h3>
+            </div>
+          </article>
+          <article
+            class="card spy"
+            data-title="Spy x Family"
+            data-description="Gia đình giả tạo đáng yêu nhất, cùng che giấu các bí mật không thể ngờ."
+          >
+            <div class="card-content">
+              <span class="tag">Comedy</span>
+              <h3>Spy x Family</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section community" id="community">
+        <div class="wrap community-grid">
+          <div>
+            <h2>Góc Khán Giả</h2>
+            <p class="community-text">
+              Tham gia vào những cuộc thảo luận chuyên sâu, chia sẻ cảm nhận
+              tinh tế và cùng nhau phân tích những khung hình đắt giá nhất của
+              nghệ thuật hoạt hình.
+            </p>
+            <button
+              class="discussion"
+              data-discussion="Nghệ thuật sử dụng ánh sáng trong tập mới nhất"
+            >
+              <span class="avatar">M</span
+              ><strong>Nghệ thuật sử dụng ánh sáng trong tập mới nhất</strong
+              ><small>Bởi MinhTr, 2 giờ trước</small></button
+            ><button
+              class="discussion"
+              data-discussion="Phân tích biểu tượng hoa anh đào rơi"
+            >
+              <span class="avatar">L</span
+              ><strong>Phân tích biểu tượng hoa anh đào rơi</strong
+              ><small>Bởi LinhDan, 5 giờ trước</small></button
+            ><a class="button forum-link" href="#community"
+              >Vào diễn đàn</a
+            >
+          </div>
+          <div
+            class="forum-image"
+            aria-label="Không gian diễn đàn AnimeList"
+          ></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#home"
+              ><span class="brand-icon">▶</span>AnimeList</a
+            >
+            <p>
+              Một bảo tàng kỹ thuật số thanh lịch dành cho nghệ thuật hoạt hình.
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="#home">Về chúng tôi</a><a href="#">Điều khoản</a
+            ><a href="#">Bảo mật</a><a href="#community">Liên hệ</a
+            ><a href="#community">Hỗ trợ</a>
+          </div>
+        </div>
+        <p class="copyright">
+          © 2024 AnimeList. A digital museum of animation.
+        </p>
+      </div>
+    </footer>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <button class="modal-close" id="closeModal" aria-label="Đóng">×</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <a class="button primary" href="register.html">Tham gia AnimeList</a>
+      </div>
+    </div>
+    
+    
+
+<script src="./scripts/index.js" defer></script>
+</body>
+</html>

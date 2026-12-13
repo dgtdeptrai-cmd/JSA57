@@ -1,0 +1,248 @@
+﻿
+      :root {
+        --primary: #00658d;
+        --cyan: #00aeef;
+        --ink: #191c1e;
+        --muted: #3e4850;
+        --border: #e2e8f0;
+        --bg: #f7f9fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        font-family: "Hanken Grotesk", sans-serif;
+        color: var(--ink);
+      }
+      main {
+        min-height: 100vh;
+        max-width: 1440px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #fff;
+        overflow: hidden;
+      }
+      .visual {
+        position: relative;
+        min-height: 100vh;
+        background: url("https://images.unsplash.com/photo-1519638399535-1b036603ac77?auto=format&fit=crop&w=1200&q=85")
+          center/cover;
+      }
+      .visual:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #0000 55%, #fff),
+          linear-gradient(#00658d22, #00658d22);
+      }
+      .panel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 12%;
+        position: relative;
+      }
+      .form-box {
+        width: min(100%, 450px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 32px;
+        color: var(--primary);
+        font:
+          800 27px Syne,
+          sans-serif;
+      }
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        background: var(--cyan);
+        color: white;
+        border-radius: 50% 50% 12px;
+        font-size: 20px;
+      }
+      .heading {
+        margin-bottom: 31px;
+      }
+      .heading h1 {
+        margin: 0 0 8px;
+        font:
+          700 39px Syne,
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      .heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .field {
+        margin: 0 0 18px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        height: 50px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: #fff;
+        font: inherit;
+        font-size: 16px;
+        outline: 0;
+        transition:
+          border 0.2s,
+          box-shadow 0.2s;
+      }
+      input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px #00658d18;
+      }
+      input[aria-invalid="true"] {
+        border-color: #ba1a1a;
+      }
+      .password-wrap {
+        position: relative;
+      }
+      .password-wrap input {
+        padding-right: 48px;
+      }
+      .toggle {
+        position: absolute;
+        right: 10px;
+        top: 12px;
+        border: 0;
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+        font: 600 13px inherit;
+      }
+      .error {
+        min-height: 16px;
+        margin: 5px 0 0;
+        color: #ba1a1a;
+        font-size: 13px;
+      }
+      .terms {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 23px 0 25px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .terms input {
+        margin-top: 4px;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+      }
+      a {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .submit {
+        width: 100%;
+        min-height: 55px;
+        border: 0;
+        background: var(--cyan);
+        color: white;
+        cursor: pointer;
+        font:
+          700 13px "Hanken Grotesk",
+          sans-serif;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        transition: 0.2s;
+      }
+      .submit:hover {
+        background: #009bd5;
+        box-shadow: 0 0 15px #00aeef66;
+      }
+      .submit:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+      .notice {
+        display: none;
+        margin-top: 18px;
+        padding: 12px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .notice.success {
+        display: block;
+        color: #075e38;
+        background: #dff7e9;
+      }
+      .notice.failure {
+        display: block;
+        color: #8c1616;
+        background: #ffebeb;
+      }
+      .footer {
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          display: block;
+        }
+        .visual {
+          display: none;
+        }
+        .panel {
+          min-height: 100vh;
+          padding: 48px 24px;
+        }
+      }
+      @media (max-width: 420px) {
+        .heading h1 {
+          font-size: 32px;
+        }
+      }
+    
+
+/* Bổ sung dùng chung: trạng thái tương tác, khả năng đọc và bố cục nhỏ màn hình. */
+:focus-visible { outline: 3px solid #00aeef; outline-offset: 3px; }
+button, a, .card, .item { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.card, .item, .button, .tool, .filter, .page, .segment, .tab, .discussion { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+.card:hover { transform: translateY(-3px); }
+.button:active, button:active { transform: translateY(1px); }
+.empty { grid-column: 1 / -1; }
+.add.saved { background: #148857 !important; }
+.add[aria-pressed="true"]::before { content: "✓ "; }
+.menu { cursor: pointer; }
+.mobile-nav { z-index: 30; }
+.modal.open, .modal.show { display: grid; }
+body.modal-open { overflow: hidden; }
+.pagination .page.active { pointer-events: none; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

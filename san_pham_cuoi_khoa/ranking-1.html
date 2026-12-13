@@ -1,0 +1,120 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnimeList | Bảng xếp hạng Anime</title>
+
+<link rel="stylesheet" href="./styles/ranking-1.css" />
+</head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <div class="left">
+          <a class="brand" href="index.html"
+            ><span class="mark">▶</span>AnimeList</a
+          >
+          <nav class="nav">
+            <a href="home.html">Anime</a
+            ><a class="active" href="ranking-1.html">AnimeList</a>
+          </nav>
+        </div>
+        <div class="user">
+          <span>Đã đăng nhập</span
+          ><img
+            class="avatar"
+            src="https://ui-avatars.com/api/?name=User&background=00aeef&color=fff"
+            alt="Ảnh đại diện người dùng"
+          />
+        </div>
+      </div>
+    </header>
+    <main class="wrap main">
+      <div class="crumb">
+        <a href="home.html">Anime</a> / <b>Anime List</b> / Bảng xếp hạng
+      </div>
+      <header class="hero">
+        <div>
+          <span class="badge">✓ Bảng xếp hạng chính thức</span>
+          <h1>Anime List — Top 100</h1>
+          <p>
+            Tuyển tập các tác phẩm hoạt hình được yêu thích nhất trên AnimeList,
+            sắp xếp theo điểm số cộng đồng.
+          </p>
+        </div>
+        <div class="segments" id="segments">
+          <button class="segment active" data-segment="1">1 – 25</button
+          ><a class="segment" href="ranking-2.html">26 – 50</a
+          ><button class="segment" data-segment="3">51 – 75</button
+          ><button class="segment" data-segment="4">76 – 100</button>
+        </div>
+      </header>
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-type="all">Tất cả Top 100</button
+        ><button class="tab" data-type="airing">Đang phát sóng</button
+        ><button class="tab" data-type="tv">TV Series</button
+        ><button class="tab" data-type="movie">Phim chiếu rạp</button>
+      </nav>
+      <div class="controls">
+        <strong id="status">Đang hiển thị 1 – 25 trong Top 100</strong
+        ><label
+          >Sắp xếp:
+          <select id="sort">
+            <option value="rank">Thứ hạng 1 → 25</option>
+            <option value="title">Tên A → Z</option>
+          </select></label
+        >
+      </div>
+      <div class="layout">
+        <section>
+          <div class="rank-head">
+            <span>Hạng</span><span>Tác phẩm & thông tin</span><span>Điểm</span
+            ><span>Danh sách</span>
+          </div>
+          <div id="ranking"></div>
+        </section>
+        <aside class="side">
+          <div class="side-card">
+            <h3>Thống kê điểm</h3>
+            <div class="stat">
+              <div><span>9.00 – 10.0 ★</span><b>9%</b></div>
+              <div class="track">
+                <div class="fill score-bar-9"></div>
+              </div>
+            </div>
+            <div class="stat">
+              <div><span>8.80 – 8.99 ★</span><b>28%</b></div>
+              <div class="track">
+                <div class="fill score-bar-28"></div>
+              </div>
+            </div>
+            <div class="stat">
+              <div><span>8.50 – 8.79 ★</span><b>45%</b></div>
+              <div class="track">
+                <div class="fill score-bar-45"></div>
+              </div>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>Đông thành viên nhất</h3>
+            <div class="popular"><span>1. Death Note</span><b>3.75M</b></div>
+            <div class="popular">
+              <span>2. Attack on Titan</span><b>3.68M</b>
+            </div>
+            <div class="popular">
+              <span>3. Fullmetal Alchemist</span><b>3.12M</b>
+            </div>
+            <div class="popular"><span>4. Your Name.</span><b>2.59M</b></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer">
+      © 2024 AnimeList Digital Archive. All rights reserved.
+    </footer>
+    
+    
+
+<script src="./scripts/ranking-1.js" defer></script>
+</body>
+</html>

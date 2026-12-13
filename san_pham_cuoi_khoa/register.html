@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tạo tài khoản | AnimeList</title>
+
+<link rel="stylesheet" href="./styles/register.css" />
+</head>
+  <body>
+    <main>
+      <section
+        class="visual"
+        aria-label="Hình minh họa thế giới Anime"
+      ></section>
+      <section class="panel">
+        <div class="form-box">
+          <a class="brand" href="index.html" aria-label="Về trang chủ AnimeList"><span class="brand-icon">▶</span>AnimeList</a>
+          <header class="heading">
+            <h1>Tạo tài khoản mới</h1>
+            <p>Tham gia cộng đồng AnimeList ngay hôm nay.</p>
+          </header>
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="fullName">Họ và tên</label
+              ><input
+                id="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="Nhập họ và tên của bạn"
+              />
+              <p class="error" id="fullNameError"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label
+              ><input
+                id="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+              />
+              <p class="error" id="emailError"></p>
+            </div>
+            <div class="field">
+              <label for="password">Mật khẩu</label>
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="••••••••"
+                /><button class="toggle" type="button" data-for="password">
+                  Hiện
+                </button>
+              </div>
+              <p class="error" id="passwordError"></p>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Xác nhận mật khẩu</label>
+              <div class="password-wrap">
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="••••••••"
+                /><button
+                  class="toggle"
+                  type="button"
+                  data-for="confirmPassword"
+                >
+                  Hiện
+                </button>
+              </div>
+              <p class="error" id="confirmPasswordError"></p>
+            </div>
+            <label class="terms"
+              ><input id="terms" type="checkbox" /><span
+                >Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và
+                <a href="#">Chính sách bảo mật</a>.</span
+              ></label
+            >
+            <p class="error" id="termsError"></p>
+            <button class="submit" id="submit" type="submit">
+              Đăng ký tài khoản
+            </button>
+            <div class="notice" id="notice" role="status"></div>
+          </form>
+          <p class="footer">
+            Đã có tài khoản? <a href="login.html">Đăng nhập</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    
+    
+    
+
+<script src="./scripts/register.js" defer></script>
+</body>
+</html>

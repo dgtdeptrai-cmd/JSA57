@@ -1,0 +1,106 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Khám phá Anime Nhật Bản, lưu danh sách yêu thích và tiếp tục xem trên ListAnime."
+    />
+    <title>ListAnime — Khám phá Anime Nhật</title>
+    <link rel="icon" href="./assets/icon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+      defer
+    ></script>
+    <script src="./scripts/config.js" defer></script>
+    <script src="./scripts/home.js" defer></script>
+  </head>
+  <body>
+    <!-- Header Auth và điều hướng được dựng chung trong config.js. -->
+    <div id="app-header"></div>
+    <!-- Nội dung riêng của trang bắt đầu tại main. -->
+    <main class="wrap">
+      <!-- Banner Anime nổi bật. -->
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">LISTANIME · ANIME NHẬT BẢN</span>
+          <h1>
+            Thế giới anime,<br /><span class="accent">theo cách của bạn.</span>
+          </h1>
+          <p>
+            Khám phá câu chuyện mới, lưu anime yêu thích và tiếp tục xem từ nơi
+            bạn đã dừng lại.
+          </p>
+          <a class="button" href="./search.html"
+            >Khám phá anime <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+      <!-- Continue Watching được đọc từ localStorage. -->
+      <section class="section" id="continue-section" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Đang xem dở</h2>
+            <p>Tiếp tục tập phim bạn đã lưu gần đây.</p>
+          </div>
+        </div>
+        <div class="continue-grid" id="continue-list"></div>
+      </section>
+      <!-- Bộ lọc theo genre TMDB. -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Chọn thế giới để khám phá</h2>
+            <p>Lọc anime Nhật theo chủ đề bạn thích.</p>
+          </div>
+        </div>
+        <div class="chips" id="topic-filters">
+          <button class="chip active" data-genre="">Tất cả</button
+          ><button class="chip" data-genre="10759">Action</button
+          ><button class="chip" data-genre="10765">Fantasy / Isekai</button
+          ><button class="chip" data-genre="35">Hài hước</button
+          ><button class="chip" data-genre="18">Drama</button>
+        </div>
+      </section>
+      <!-- Danh sách kết quả TMDB. -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Anime đang được quan tâm</h2>
+            <p>Danh sách Anime Nhật được cập nhật từ TMDB.</p>
+          </div>
+          <a class="muted" href="./ranking.html">Xem bảng xếp hạng →</a>
+        </div>
+        <div id="anime-results" class="anime-grid">
+          <div class="loading">
+            <img src="./assets/loading.svg" alt="" />Đang tải anime…
+          </div>
+        </div>
+      </section>
+      <!-- Carousel Swiper. -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Gợi ý cho bạn</h2>
+            <p>Thêm anime vào yêu thích để tự tạo tủ phim.</p>
+          </div>
+        </div>
+        <div class="swiper" id="recommend-swiper">
+          <div class="swiper-wrapper" id="recommend-list"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">© 2026 ListAnime · Dữ liệu phim từ TMDB</footer>
+  </body>
+</html>

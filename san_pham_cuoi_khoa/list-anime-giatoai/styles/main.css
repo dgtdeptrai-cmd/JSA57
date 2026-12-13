@@ -1,0 +1,732 @@
+﻿/* 1. Biến màu và kiểu chữ */
+:root{
+  color-scheme:dark;
+  --bg:#100d1c;
+  --panel:#1b1730;
+  --panel2:#211c39;
+  --line:#342d50;
+  --text:#f7f4ff;
+  --muted:#aaa3bf;
+  --purple:#aa62ff;
+  --cyan:#51e7ff;
+  --pink:#ff63c3;
+  --green:#69efb4;
+  --danger:#ff6e8b;
+  --radius:18px
+}
+*{
+  box-sizing:border-box
+}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 78% -8%,#422360 0,transparent 34%),var(--bg);
+  color:var(--text);
+  font:15px/1.55 'Be Vietnam Pro',system-ui,sans-serif;
+  min-height:100vh
+}
+a{
+  color:inherit;
+  text-decoration:none
+}
+button,input,textarea,select{
+  font:inherit
+}
+button,a{
+  touch-action:manipulation
+}
+button{
+  color:inherit;
+  cursor:pointer
+}
+/* 2. Header, thương hiệu và điều hướng */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:30px;
+  padding:13px max(24px,calc((100vw - 1240px)/2));
+  background:#100d1ceF;
+  border-bottom:1px solid #ffffff12;
+  backdrop-filter:blur(16px)
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  white-space:nowrap;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.7px
+}
+.brand img{
+  width:36px;
+  height:36px
+}
+.brand span{
+  color:var(--cyan)
+}
+.site-header nav{
+  display:flex;
+  gap:22px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600
+}
+.site-header nav a:hover,.site-header nav .active{
+  color:var(--cyan)
+}
+.quick-search{
+  display:flex;
+  flex:1;
+  max-width:330px;
+  margin-left:auto;
+  background:#ffffff0b;
+  border:1px solid var(--line);
+  border-radius:999px;
+  overflow:hidden
+}
+.quick-search input{
+  min-width:0;
+  width:100%;
+  padding:9px 14px;
+  border:0;
+  background:none;
+  color:var(--text);
+  outline:none
+}
+.quick-search button{
+  width:42px;
+  border:0;
+  background:none;
+  color:var(--cyan);
+  font-size:22px
+}
+.user-links{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  white-space:nowrap;
+  font-size:13px
+}
+.user-links>a:first-child,.link-button{
+  color:var(--muted)
+}
+.link-button{
+  border:0;
+  background:transparent
+}
+.button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:11px 18px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(110deg,var(--purple),#765dff);
+  color:white;
+  font-weight:700;
+  box-shadow:0 7px 26px #9c55ff2a
+}
+.button:hover{
+  filter:brightness(1.12);
+  transform:translateY(-1px)
+}
+.button.small{
+  padding:8px 14px;
+  font-size:12px
+}
+.wrap{
+  width:min(1180px,calc(100% - 44px));
+  margin-inline:auto
+}
+/* 3. Banner và phần mở đầu */
+.hero{
+  position:relative;
+  min-height:410px;
+  display:flex;
+  align-items:end;
+  padding:44px;
+  border:1px solid #ffffff17;
+  border-radius:28px;
+  overflow:hidden;
+  background:linear-gradient(90deg,#100d1cf2,#100d1c55 72%),linear-gradient(0deg,#100d1c 0,transparent 65%),url('../assets/logo.svg') center/cover
+}
+.hero.has-image{
+  background-position:center;
+  background-size:cover
+}
+.hero-copy{
+  max-width:640px
+}
+.eyebrow{
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase
+}
+.hero h1{
+  margin:10px 0 12px;
+  font-size:clamp(34px,5vw,62px);
+  line-height:1.08;
+  letter-spacing:-2px
+}
+.hero p,.muted{
+  color:var(--muted)
+}
+/* 4. Section, tiêu đề và bộ lọc */
+.section{
+  margin:50px auto
+}
+.section-heading{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:20px
+}
+.section-heading h2{
+  margin:0;
+  font-size:24px;
+  letter-spacing:-.6px
+}
+.section-heading p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:13px
+}
+.chips{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap
+}
+.chip,.filter-button{
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#ffffff08;
+  color:var(--muted);
+  font-size:12px
+}
+.chip.active,.filter-button.active{
+  border-color:#9d61ee;
+  background:#a454ff27;
+  color:#e8d4ff
+}
+/* 5. Lưới và card Anime */
+.anime-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:20px
+}
+.anime-card{
+  min-width:0
+}
+.poster{
+  position:relative;
+  aspect-ratio:2/3;
+  overflow:hidden;
+  border-radius:14px;
+  background:linear-gradient(145deg,#282141,#161323);
+  box-shadow:0 12px 30px #0003
+}
+.poster img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s
+}
+.anime-card:hover .poster img{
+  transform:scale(1.055)
+}
+.rating{
+  position:absolute;
+  right:9px;
+  top:9px;
+  padding:5px 8px;
+  border:1px solid #ffffff2b;
+  border-radius:999px;
+  background:#100d1ccc;
+  color:#ffe987;
+  font-size:11px;
+  font-weight:700;
+  backdrop-filter:blur(8px)
+}
+.no-poster{
+  display:grid;
+  place-items:center;
+  height:100%;
+  color:var(--cyan);
+  font-weight:800
+}
+.card-copy h3{
+  margin:10px 0 2px;
+  overflow:hidden;
+  font-size:14px;
+  line-height:1.35;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.card-copy p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px
+}
+/* 6. Continue Watching và thanh tiến độ */
+.continue-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px
+}
+.continue-card{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel)
+}
+.continue-card img{
+  width:54px;
+  height:76px;
+  object-fit:cover;
+  border-radius:8px
+}
+.continue-card h3{
+  margin:0;
+  font-size:14px
+}
+.continue-card p{
+  margin:4px 0 0;
+  color:var(--cyan);
+  font-size:12px
+}
+.progress-track{
+  height:4px;
+  margin-top:9px;
+  background:#ffffff20;
+  border-radius:4px
+}
+.progress-track i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:4px
+}
+.page-title{
+  padding:48px 0 24px
+}
+.page-title h1{
+  margin:0;
+  font-size:clamp(30px,4vw,44px);
+  letter-spacing:-1px
+}
+.page-title p{
+  margin:8px 0 0;
+  color:var(--muted)
+}
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:22px 0
+}
+.toolbar input,.field input,.field textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#171328;
+  color:var(--text);
+  outline:none
+}
+.toolbar input:focus,.field input:focus,.field textarea:focus{
+  border-color:var(--cyan)
+}
+.toolbar .search-field{
+  flex:1;
+  min-width:220px
+}
+.notice{
+  margin:18px 0;
+  padding:14px 16px;
+  border:1px solid #51e7ff46;
+  border-radius:12px;
+  background:#51e7ff10;
+  color:#d5faff
+}
+.notice.error{
+  border-color:#ff6e8b66;
+  background:#ff6e8b12;
+  color:#ffc2cf
+}
+.notice.success{
+  border-color:#69efb466;
+  background:#69efb412;
+  color:#bbffe0
+}
+.empty-state{
+  grid-column:1/-1;
+  padding:50px 20px;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  color:var(--muted);
+  text-align:center
+}
+.site-footer{
+  margin-top:70px;
+  padding:30px 22px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  text-align:center;
+  font-size:12px
+}
+/* 7. Chi tiết, diễn viên và player */
+.anime-detail{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:34px;
+  align-items:start
+}
+.detail-poster{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 20px 50px #0005
+}
+.detail-copy h1{
+  margin:0 0 10px;
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.15
+}
+.detail-copy p{
+  color:var(--muted)
+}
+.meta-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+  color:var(--cyan);
+  font-size:13px
+}
+.voice-list{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap
+}
+.voice{
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  font-size:12px
+}
+.voice small{
+  display:block;
+  color:var(--muted)
+}
+.player{
+  width:100%;
+  aspect-ratio:16/9;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#05040a
+}
+.episode-list{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap
+}
+.episode{
+  min-width:46px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel)
+}
+.episode.active{
+  border-color:var(--cyan);
+  background:#51e7ff1b;
+  color:var(--cyan)
+}
+.comment-form{
+  display:grid;
+  gap:10px;
+  max-width:700px
+}
+.comment-form textarea{
+  min-height:100px;
+  resize:vertical
+}
+.comment{
+  padding:14px 0;
+  border-bottom:1px solid var(--line)
+}
+.comment strong{
+  color:var(--cyan)
+}
+.comment p{
+  margin:5px 0;
+  color:var(--muted)
+}
+.favorite-button{
+  padding:10px 16px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--panel)
+}
+.favorite-button.active{
+  border-color:var(--pink);
+  color:var(--pink)
+}
+/* 8. Biểu mẫu, trạng thái và tiện ích */
+.auth-shell{
+  min-height:calc(100vh - 70px);
+  display:grid;
+  place-items:center;
+  padding:40px 20px
+}
+.auth-card{
+  width:min(440px,100%);
+  padding:34px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:var(--panel);
+  box-shadow:0 24px 70px #0004
+}
+.auth-card h1{
+  margin:0;
+  font-size:30px
+}
+.auth-card>p{
+  color:var(--muted)
+}
+.field{
+  display:grid;
+  gap:7px;
+  margin:18px 0
+}
+.field label{
+  font-size:13px;
+  font-weight:600
+}
+.auth-card .button{
+  width:100%;
+  margin-top:8px
+}
+.auth-switch{
+  margin-top:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px
+}
+.auth-switch a{
+  color:var(--cyan)
+}
+.loading{
+  display:grid;
+  place-items:center;
+  min-height:180px;
+  color:var(--muted)
+}
+.loading img{
+  width:56px;
+  height:56px
+}
+.pagination{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:30px
+}
+.pagination button{
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel)
+}
+.pagination button.active{
+  border-color:var(--purple);
+  background:#aa62ff30;
+  color:#e8d4ff
+}
+/* 9. Điều chỉnh tablet */
+/* 9. Responsive tablet */
+@media(max-width:950px){
+  /* 2. Header, thương hiệu và điều hướng */
+.site-header{
+    gap:16px;
+    padding-inline:20px
+  }
+  .site-header nav{
+    gap:12px
+  }
+  /* 5. Lưới và card Anime */
+.anime-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))
+  }
+  /* 6. Continue Watching và thanh tiến độ */
+.continue-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+}
+/* 10. Điều chỉnh mobile */
+/* 10. Responsive mobile */
+@media(max-width:680px){
+  /* 2. Header, thương hiệu và điều hướng */
+.site-header{
+    flex-wrap:wrap;
+    gap:12px
+  }
+  .site-header nav{
+    order:3;
+    width:100%;
+    overflow:auto
+  }
+  .quick-search{
+    max-width:none;
+    order:2;
+    margin-left:auto
+  }
+  .user-links{
+    display:none
+  }
+  .wrap{
+    width:calc(100% - 30px)
+  }
+  /* 3. Banner và phần mở đầu */
+.hero{
+    min-height:360px;
+    padding:25px
+  }
+  /* 5. Lưới và card Anime */
+.anime-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px
+  }
+  /* 6. Continue Watching và thanh tiến độ */
+.continue-grid{
+    grid-template-columns:1fr
+  }
+  /* 7. Chi tiết, diễn viên và player */
+.anime-detail{
+    grid-template-columns:110px 1fr;
+    gap:16px
+  }
+  .detail-copy h1{
+    font-size:26px
+  }
+  /* 4. Section, tiêu đề và bộ lọc */
+.section{
+    margin:36px auto
+  }
+  .auth-card{
+    padding:25px
+  }
+  .section-heading h2{
+    font-size:21px
+  }
+}
+.accent{
+  color:var(--cyan)
+}
+.chat-widget{
+  position:fixed;
+  right:22px;
+  bottom:20px;
+  z-index:50
+}
+.chat-toggle{
+  padding:11px 17px;
+  border:1px solid #b88bff88;
+  border-radius:999px;
+  background:linear-gradient(120deg,#9c4dff,#675aff);
+  box-shadow:0 8px 35px #8d48ff55;
+  font-weight:700
+}
+.chat-panel{
+  position:absolute;
+  right:0;
+  bottom:58px;
+  width:min(340px,calc(100vw - 34px));
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:#1b1730;
+  box-shadow:0 18px 55px #0008
+}
+.chat-panel p{
+  color:var(--muted);
+  font-size:12px
+}
+.chat-panel form{
+  display:flex;
+  gap:8px
+}
+.chat-panel input{
+  min-width:0;
+  width:100%;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#100d1c;
+  color:var(--text)
+}
+.chat-pick{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 0;
+  border-top:1px solid var(--line);
+  font-size:12px
+}
+.chat-pick span{
+  color:#ffe987;
+  white-space:nowrap
+}
+.favorite-actions{
+  display:flex;
+  gap:6px;
+  padding-top:8px
+}
+.progress-fill{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:4px
+}
+select{
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#171328;
+  color:var(--text)
+}
+.comment-stars{
+  margin-left:10px;
+  color:#ffe987
+}
+.voice-list{
+  margin-top:14px
+}
+/* 10. Điều chỉnh mobile */
+/* 10. Responsive mobile */
+@media(max-width:680px){
+  .site-header .user-links{
+    display:flex;
+    order:4;
+    width:100%;
+    justify-content:flex-end
+  }
+  .chat-widget{
+    right:14px;
+    bottom:14px
+  }
+}
+.discussion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.discussion-card{display:grid;gap:10px;text-align:left;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text)}.discussion-card strong{font-size:18px}.discussion-card small{color:var(--muted)}.discussion-card:hover{border-color:var(--purple);transform:translateY(-2px)}.community-dialog{width:min(480px,calc(100% - 30px));padding:30px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text)}.community-dialog::backdrop{background:#05040acc;backdrop-filter:blur(4px)}.community-dialog p{color:var(--muted)}.dialog-close{float:right;border:0;background:transparent;color:var(--cyan);font-size:26px}.dialog-register{margin-left:15px;color:var(--cyan)}@media(max-width:680px){.discussion-grid{grid-template-columns:1fr}}
+
+.api-key-panel{position:fixed;top:82px;right:18px;z-index:60;width:min(360px,calc(100vw - 30px))}.api-key-panel form{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 18px 50px #0008}.api-key-panel p{margin:6px 0 12px;color:var(--muted);font-size:12px}.api-key-panel form div{display:flex;gap:8px}.api-key-panel input{min-width:0;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#100d1c;color:var(--text)}.api-key-panel label{font-size:13px;font-weight:700}

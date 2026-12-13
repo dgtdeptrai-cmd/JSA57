@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnimeList | Anime List</title>
+
+<link rel="stylesheet" href="./styles/catalog.css" />
+</head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><span class="mark">▶</span>AnimeList</a
+        >
+        <nav class="nav">
+          <a class="active" href="home.html">Anime</a
+          ><a href="ranking-1.html">AnimeList</a>
+        </nav>
+        <div class="user">
+          <span>Đã đăng nhập</span
+          ><img class="avatar" src="https://ui-avatars.com/api/?name=User&background=00aeef&color=fff"
+            alt="Ảnh đại diện người dùng"
+          />
+        </div>
+      </div>
+    </header>
+    <main class="wrap main">
+      <header class="catalog-head">
+        <div>
+          <h1>Anime List</h1>
+          <p>
+            Khám phá thế giới Anime: những vùng đất kỳ ảo, tương lai viễn tưởng
+            và các cuộc phiêu lưu giàu trí tưởng tượng.
+          </p>
+        </div>
+        <div class="filters">
+          <button class="filter" id="filter">☷ Bộ lọc</button
+          ><button class="filter" id="sort">↕ Sắp xếp</button>
+        </div>
+      </header>
+      <section class="grid" id="grid"></section>
+      <nav class="pagination" id="pages" aria-label="Chuyển trang"></nav>
+    </main>
+    <div class="modal" id="modal">
+      <div class="dialog">
+        <div class="dialog-poster" id="poster"></div>
+        <div>
+          <button class="close" id="close">×</button>
+          <h2 id="title"></h2>
+          <strong id="genres"></strong>
+          <p id="description"></p>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      © 2024 AnimeList Digital Archive. All rights preserved.
+    </footer>
+    
+    
+
+<script src="./scripts/catalog.js" defer></script>
+</body>
+</html>

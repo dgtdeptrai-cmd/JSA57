@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AnimeList | Popular Classics & Action</title>
+
+<link rel="stylesheet" href="./styles/popular.css" />
+</head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <div class="left">
+          <a class="brand" href="index.html"
+            ><span class="mark">▶</span>AnimeList</a
+          >
+          <nav class="nav">
+            <a href="home.html">Anime</a
+            ><a class="active" href="ranking-1.html">AnimeList</a>
+          </nav>
+        </div>
+        <div class="actions">
+          <label class="search"
+            ><span>⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Tìm kiếm anime..." /></label
+          ><div class="user"><span>Đã đăng nhập</span><img src="https://ui-avatars.com/api/?name=User&background=00aeef&color=fff" alt="Ảnh đại diện người dùng" class="avatar"></div>
+        </div>
+        <button id="menu" class="menu" aria-label="Mở menu">☰</button>
+      </div>
+    </header>
+    <nav id="mobileNav" class="mobile-nav">
+      <a href="home.html">Anime</a
+      ><a href="ranking-1.html">AnimeList</a>
+    </nav>
+    <main class="wrap main">
+      <header class="heading">
+        <h1>Anime List</h1>
+        <p>Khám phá thế giới Anime.</p>
+      </header>
+      <section id="grid" class="grid" aria-live="polite"></section>
+      <nav id="pages" class="pagination" aria-label="Phân trang"></nav>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <a class="brand" href="index.html"
+          ><span class="mark">▶</span>AnimeList</a
+        >
+        <nav>
+          <a href="#">Kho lưu trữ</a><a href="#">Điều khoản</a
+          ><a href="#">Bảo mật</a
+          ><a href="index.html#community">Liên hệ</a
+          ><a href="index.html#community">Hỗ trợ</a>
+        </nav>
+        <p>© 2024 AnimeList Digital Archive. All rights preserved.</p>
+      </div>
+    </footer>
+    <div class="modal" id="modal">
+      <div class="dialog">
+        <div class="dialog-poster" id="dialogPoster"></div>
+        <div>
+          <button class="close" id="close" aria-label="Đóng">×</button>
+          <h2 id="dialogTitle"></h2>
+          <strong id="dialogGenres"></strong>
+          <p id="dialogText"></p>
+          <a class="button primary" href="register.html">Thêm vào danh sách</a>
+        </div>
+      </div>
+    </div>
+    
+    
+
+<script src="./scripts/popular.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿
+
+/* Bổ sung dùng chung: trạng thái tương tác, khả năng đọc và bố cục nhỏ màn hình. */
+:focus-visible { outline: 3px solid #00aeef; outline-offset: 3px; }
+button, a, .card, .item { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.card, .item, .button, .tool, .filter, .page, .segment, .tab, .discussion { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+.card:hover { transform: translateY(-3px); }
+.button:active, button:active { transform: translateY(1px); }
+.empty { grid-column: 1 / -1; }
+.add.saved { background: #148857 !important; }
+.add[aria-pressed="true"]::before { content: "✓ "; }
+.menu { cursor: pointer; }
+.mobile-nav { z-index: 30; }
+.modal.open, .modal.show { display: grid; }
+body.modal-open { overflow: hidden; }
+.pagination .page.active { pointer-events: none; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+.page-placeholder { max-width: 900px; margin: 12vh auto; padding: 32px; font: 18px/1.6 Arial,sans-serif; color: #191c1e; background: #f7f9fb; }

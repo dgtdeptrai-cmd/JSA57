@@ -1,0 +1,604 @@
+﻿
+      :root {
+        --blue: #00658d;
+        --cyan: #00aeef;
+        --ink: #191c1e;
+        --muted: #53606a;
+        --line: #e2e8f0;
+        --soft: #f2f4f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f7f9fb;
+        font-family: "Hanken Grotesk", sans-serif;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .wrap {
+        width: min(1376px, calc(100% - 48px));
+        margin: auto;
+      }
+
+      .header {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 80px;
+        border-bottom: 1px solid #bdc8d199;
+        background: #f7f9fbe6;
+        backdrop-filter: blur(16px);
+      }
+
+      .bar {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--blue);
+        font:
+          700 24px Syne,
+          sans-serif;
+      }
+
+      .brand-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        color: #fff;
+        background: var(--cyan);
+        border-radius: 50% 50% 12px;
+        font-size: 17px;
+      }
+
+      .nav {
+        display: flex;
+        gap: 32px;
+      }
+
+      .nav a {
+        padding: 8px 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .nav a.active,
+      .nav a:hover {
+        color: var(--blue);
+        border-bottom: 2px solid var(--blue);
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 17px;
+        border: 1px solid var(--blue);
+        background: transparent;
+        color: var(--blue);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .button.primary {
+        border-color: var(--cyan);
+        background: var(--cyan);
+        color: #fff;
+        box-shadow: 0 0 15px #00aeef55;
+      }
+
+      .button:hover {
+        filter: brightness(0.94);
+      }
+
+      .menu {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: var(--blue);
+        font-size: 27px;
+        cursor: pointer;
+      }
+
+      .hero {
+        min-height: 90vh;
+        display: grid;
+        place-items: center;
+        padding: 130px 24px 70px;
+        text-align: center;
+        background:
+          linear-gradient(#f7f9fb33, #f7f9fbee),
+          url("https://images.unsplash.com/photo-1519638399535-1b036603ac77?auto=format&fit=crop&w=1900&q=85")
+            center/cover;
+      }
+
+      .hero-content {
+        max-width: 1000px;
+      }
+
+      .hero h1 {
+        margin: 0 0 20px;
+        font:
+          800 clamp(42px, 6vw, 72px)/1.1 Syne,
+          sans-serif;
+        letter-spacing: -2.5px;
+      }
+
+      .blue {
+        color: var(--blue);
+      }
+
+      .hero p {
+        max-width: 720px;
+        margin: 0 auto 34px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .hero .button {
+        min-height: 55px;
+        padding: 0 28px;
+      }
+
+      .section {
+        padding: 82px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 38px;
+      }
+
+      .section h2 {
+        margin: 0 0 8px;
+        font:
+          700 39px/1.2 Syne,
+          sans-serif;
+        letter-spacing: -1px;
+      }
+
+      .section-heading p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .more {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: 300px 300px;
+        gap: 24px;
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #dfe8e8 center/cover;
+        cursor: pointer;
+      }
+
+      .card:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 30%, #0f172ae8);
+      }
+
+      .card:hover {
+        box-shadow: 0 12px 28px #0f172a24;
+      }
+
+      .card:hover:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--cyan);
+      }
+
+      .card-content {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 28px;
+        color: white;
+        z-index: 1;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-bottom: 9px;
+        color: #bdeeff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0;
+        font:
+          700 24px Syne,
+          sans-serif;
+      }
+
+      .big {
+        grid-row: span 2;
+        background-image: url("https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=85");
+      }
+
+      .big h3 {
+        font-size: 34px;
+      }
+
+      .big p {
+        max-width: 650px;
+        margin: 9px 0 0;
+        color: #effaff;
+        line-height: 1.5;
+      }
+
+      .oshi {
+        background-image: url("https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=900&q=85");
+      }
+
+      .spy {
+        background-image: url("https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85");
+      }
+
+      .community {
+        position: relative;
+        overflow: hidden;
+        background: var(--soft);
+        border-block: 1px solid var(--line);
+      }
+
+      .community:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(270deg, #ccf2ff77, transparent);
+      }
+
+      .community-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .community h2 {
+        margin-top: 0;
+      }
+
+      .community-text {
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .discussion {
+        display: block;
+        width: 100%;
+        margin-top: 18px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        background: #ffffffb3;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .discussion:hover {
+        background: #fff;
+      }
+
+      .avatar {
+        float: left;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        margin-right: 14px;
+        border-radius: 50%;
+        background: #70d6ff;
+        color: #003e58;
+        font:
+          700 18px Syne,
+          sans-serif;
+      }
+
+      .discussion strong {
+        display: block;
+        font:
+          600 18px Syne,
+          sans-serif;
+      }
+
+      .discussion small {
+        color: var(--muted);
+      }
+
+      .forum-image {
+        min-height: 430px;
+        background:
+          linear-gradient(#ffffff22, #ffffff22),
+          url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85")
+            center/cover;
+        border: 1px solid var(--line);
+        box-shadow: 18px 18px 0 #ccf2ff;
+        transform: rotate(2deg);
+      }
+
+      .footer {
+        padding: 60px 0 28px;
+        background: #fff;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .footer p {
+        max-width: 300px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 26px;
+        flex-wrap: wrap;
+        align-content: start;
+      }
+
+      .footer-links a {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .footer-links a:hover {
+        color: var(--blue);
+      }
+
+      .copyright {
+        margin-top: 44px;
+        padding-top: 25px;
+        border-top: 1px solid var(--line);
+        color: var(--blue);
+        text-align: center;
+      }
+
+      .modal {
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background: #0f172a99;
+      }
+
+      .modal.show {
+        display: grid;
+      }
+
+      .modal-box {
+        width: min(480px, 100%);
+        padding: 30px;
+        background: #fff;
+        box-shadow: 0 20px 60px #0005;
+      }
+
+      .modal-box h3 {
+        margin-top: 0;
+        font:
+          700 25px Syne,
+          sans-serif;
+      }
+
+      .modal-box p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .modal-close {
+        float: right;
+        border: 0;
+        background: none;
+        color: var(--blue);
+        font-size: 23px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 760px) {
+        .wrap {
+          width: min(100% - 32px, 1376px);
+        }
+
+        .nav,
+        .actions .outline {
+          display: none;
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .mobile-nav {
+          position: fixed;
+          z-index: 9;
+          top: 80px;
+          right: 0;
+          left: 0;
+          display: none;
+          padding: 16px;
+          background: white;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .mobile-nav.open {
+          display: grid;
+          gap: 14px;
+        }
+
+        .mobile-nav a {
+          color: var(--muted);
+          font-weight: 700;
+        }
+
+        .hero {
+          min-height: 720px;
+        }
+
+        .hero h1 {
+          letter-spacing: -1.4px;
+        }
+
+        .section {
+          padding: 56px 0;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: 360px 240px 240px;
+        }
+
+        .big {
+          grid-row: auto;
+        }
+
+        .community-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .forum-image {
+          display: none;
+        }
+
+        .footer-top {
+          flex-direction: column;
+        }
+
+        .footer-links {
+          gap: 16px;
+        }
+
+        .section h2 {
+          font-size: 32px;
+        }
+      }
+
+      /* Ảnh nền đúng với từng anime trong các khung nổi bật */
+      .big {
+        background-image: url("https://ogre.natalie.mu/media/news/comic/2023/0823/frieren_kv0823.jpg?impolicy=pp");
+      }
+
+      .oshi {
+        background-image: url("https://www.crank-in.net/img/db/222061112129290_1200.jpg");
+      }
+
+      .spy {
+        background-image: url("https://animecorner.me/wp-content/uploads/2022/03/FNLJyO3akAA1uCA-scaled.jpg");
+      }
+
+      .forum-image {
+        background-image:
+          linear-gradient(#00000022, #00000022),
+          url("https://animehunch.com/wp-content/uploads/2023/07/naruto-anime.jpg");
+      }
+    
+
+/* Bổ sung dùng chung: trạng thái tương tác, khả năng đọc và bố cục nhỏ màn hình. */
+:focus-visible { outline: 3px solid #00aeef; outline-offset: 3px; }
+button, a, .card, .item { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+.card, .item, .button, .tool, .filter, .page, .segment, .tab, .discussion { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+.card:hover { transform: translateY(-3px); }
+.button:active, button:active { transform: translateY(1px); }
+.empty { grid-column: 1 / -1; }
+.add.saved { background: #148857 !important; }
+.add[aria-pressed="true"]::before { content: "✓ "; }
+.menu { cursor: pointer; }
+.mobile-nav { z-index: 30; }
+.modal.open, .modal.show { display: grid; }
+body.modal-open { overflow: hidden; }
+.pagination .page.active { pointer-events: none; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+.landing-title { font-family: 'Times New Roman', Times, serif; } .forum-link { margin-top:28px; }

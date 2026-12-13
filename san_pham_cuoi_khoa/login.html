@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập | AnimeList</title>
+
+<link rel="stylesheet" href="./styles/login.css" />
+</head>
+  <body>
+    <main class="login">
+      <section class="picture">
+        <div class="quote">
+          <h2>Khám phá thế giới Anime</h2>
+          <p>
+            Bắt đầu hành trình của bạn trong bảo tàng kỹ thuật số về nghệ thuật
+            hoạt hình.
+          </p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="box">
+          <a class="brand" href="index.html" aria-label="Về trang chủ AnimeList"><span class="logo">▶</span>AnimeList</a>
+          <div class="intro">
+            <h1>Đăng nhập</h1>
+            <p>Chào mừng bạn quay trở lại AnimeList.</p>
+          </div>
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="email">Email hoặc tên đăng nhập</label>
+              <div class="input">
+                <span class="icon">♙</span
+                ><input
+                  id="email"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Nhập email của bạn"
+                  required
+                />
+              </div>
+              <p class="error" id="emailError"></p>
+            </div>
+            <div class="field">
+              <label for="password">Mật khẩu</label>
+              <div class="input">
+                <span class="icon">♢</span
+                ><input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  required
+                /><button class="show" type="button" id="toggle">Hiện</button>
+              </div>
+              <p class="error" id="passwordError"></p>
+            </div>
+            <div class="options">
+              <label class="remember"
+                ><input id="remember" type="checkbox" />Ghi nhớ đăng nhập</label
+              ><a href="#" id="forgot">Quên mật khẩu?</a>
+            </div>
+            <button class="submit" id="submit" type="submit">
+              Đăng nhập →
+            </button>
+            <div class="message" id="message" role="status"></div>
+          </form>
+          <div class="divider">hoặc</div>
+          <p class="register">
+            Chưa có tài khoản? <a href="register.html">Đăng ký tài khoản mới</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    
+    
+    
+
+<script src="./scripts/login.js" defer></script>
+</body>
+</html>
